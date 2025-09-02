@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duty Tracker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+      <div class="login-container">
+        <div class="logo">
+          <i class="fas fa-shield-alt"></i>
+          <h1>Duty Tracker</h1>
+        </div>
+        <p>Track your duty time and view logs with Discord integration</p>
+        <a href="/auth/discord" class="discord-btn">
+          <i class="fab fa-discord"></i> Login with Discord
+        </a>
+      </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen" class="screen hidden">
+      <header>
+        <div class="logo">
+          <i class="fas fa-shield-alt"></i>
+          <h1>Duty Tracker</h1>
+        </div>
+        <div class="user-info">
+          <img id="user-avatar" src="" alt="User Avatar">
+          <span id="user-name"></span>
+          <div class="dropdown">
+            <button class="dropdown-btn"><i class="fas fa-chevron-down"></i></button>
+            <div class="dropdown-content">
+              <a href="/auth/logout" id="logout-btn">Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <div class="duty-card">
+          <div class="duty-status">
+            <h2>Duty Status</h2>
+            <div id="status-indicator" class="status-indicator offline">
+              <span id="status-text">OFF DUTY</span>
+            </div>
+          </div>
+          
+          <div class="duty-timer">
+            <div id="timer-display">00:00:00</div>
+          </div>
+          
+          <div class="duty-form">
+            <div class="form-group">
+              <label for="callsign">Callsign:</label>
+              <input type="text" id="callsign" placeholder="Enter your callsign">
+            </div>
+            
+            <div class="button-group">
+              <button id="start-duty-btn" class="btn primary">Start Duty</button>
+              <button id="end-duty-btn" class="btn danger hidden">End Duty</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="logs-card">
+          <h2>Recent Duty Logs</h2>
+          <div class="filter-controls">
+            <div class="form-group">
+              <label for="days-filter">Show logs from:</label>
+              <select id="days-filter">
+                <option value="7">Last 7 days</option>
+                <option value="14">Last 14 days</option>
+                <option value="30" selected>Last 30 days</option>
+                <option value="90">Last 90 days</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="logs-table-container">
+            <table class="logs-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Callsign</th>
+                  <th>Start Time</th>
+                  <th>End Time</th>
+                  <th>Duration</th>
+                </tr>
+              </thead>
+              <tbody id="logs-table-body">
+                <!-- Logs will be inserted here -->
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="logs-summary">
+            <div class="summary-item">
+              <span class="summary-label">Total Sessions:</span>
+              <span id="total-sessions" class="summary-value">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Total Time:</span>
+              <span id="total-time" class="summary-value">0h 0m</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Socket.io -->
+  <script src="/socket.io/socket.io.js"></script>
+  
+  <!-- Main JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>
